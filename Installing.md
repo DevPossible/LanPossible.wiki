@@ -92,7 +92,7 @@ Back up `inventory.db` and `keyring.key` together, with LanPossible closed. Neit
 
 ## Container
 
-The container runs the web server. It needs Docker, or another runtime that runs Docker images.
+The container runs the web server. It needs Docker, or another runtime that runs Docker images, on Linux amd64 or arm64 (Docker Desktop on Windows and macOS included). The image is [devpossible/lanpossible](https://hub.docker.com/r/devpossible/lanpossible) on Docker Hub, tagged with each release's version, such as `1.1.2`, and `latest`.
 
 ### docker run
 
@@ -228,6 +228,13 @@ A license covers every update within its major version. See [Free and Licensed](
 ### Container
 
 Pull the new image and replace the container. Your data stays in the volume.
+
+```sh
+docker pull devpossible/lanpossible:latest
+docker rm -f lanpossible
+```
+
+Then run the same `docker run` command as before. With Compose, run `docker compose pull` and `docker compose up -d`.
 
 ```sh
 docker pull devpossible/lanpossible:latest
